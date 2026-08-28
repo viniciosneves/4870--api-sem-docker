@@ -1,12 +1,8 @@
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
-/* eslint-disable @typescript-eslint/no-unsafe-call */
-/* eslint-disable @typescript-eslint/no-unsafe-return */
-
-import { PrismaClient, User } from '@prisma/client';
+import { PrismaClient } from '@prisma/client';
+import type { User } from '@prisma/client';
 import * as bcrypt from 'bcrypt';
 
-const prisma: PrismaClient = new PrismaClient();
+const prisma = new PrismaClient();
 
 // Mock de autores como usuários
 const authors = [
@@ -244,12 +240,11 @@ async function main(): Promise<void> {
     if (!author) {
       throw new Error(`Autor não encontrado no índice ${authorIndex}`);
     }
-    const authorId = author.id;
 
     const createdPost = await prisma.post.create({
       data: {
         ...postInfo,
-        authorId: authorId,
+        authorId: author.id,
       },
     });
 
