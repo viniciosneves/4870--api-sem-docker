@@ -3,6 +3,13 @@ import { ValidationPipe } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './app.module.js';
 
+// Carrega variáveis do .env; o arquivo é opcional
+try {
+  process.loadEnvFile();
+} catch {
+  // sem .env: usa as variáveis já presentes no ambiente
+}
+
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 

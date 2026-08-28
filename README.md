@@ -25,7 +25,7 @@ O Code Connect é uma plataforma onde desenvolvedores podem compartilhar posts s
 
 ### Pré-requisitos
 
-- **Node.js** (versão 18 ou superior)
+- **Node.js** (versão 24 ou superior)
 - **npm** ou **yarn**
 
 ### 🔧 Configuração
@@ -42,7 +42,7 @@ npm install
 ```
 
 3. **Configure as variáveis de ambiente:**
-O arquivo `.env` já está configurado com:
+Crie um arquivo `.env` na raiz do projeto com:
 ```
 DATABASE_URL="file:./dev.db"
 JWT_SECRET="your-secret-key-here"
